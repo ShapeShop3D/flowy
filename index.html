@@ -55,6 +55,7 @@
   .card h3 svg { width: 22px; height: 22px; }
   .card .req { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
   .card .btn { justify-content: center; width: 100%; margin-top: auto; }
+  .card .btn.soon { background: var(--soft); color: var(--muted); box-shadow: none; cursor: default; }
   .card .btn.secondary { background: var(--soft); color: var(--indigo); }
   .card .file { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; min-height: 1.4em; }
   .badge { font-size: 12px; font-weight: 600; background: var(--soft); color: var(--indigo); border-radius: 999px; padding: 2px 8px; margin-left: auto; display: none; }
@@ -291,7 +292,13 @@
       document.getElementById("hero-sub").textContent = `Latest version: ${version}`;
       document.querySelectorAll("[data-ext]").forEach(a => {
         const asset = rel.assets.find(x => x.name.endsWith(a.dataset.ext));
-        if (!asset) return;
+        if (!asset) {
+          a.removeAttribute("href");
+          a.classList.add("soon");
+          a.textContent = "Coming soon";
+          a.nextElementSibling.textContent = "Not in this version yet. Check back shortly.";
+          return;
+        }
         a.href = asset.browser_download_url;
         a.nextElementSibling.textContent = `${asset.name} · ${size(asset.size)}`;
         if (os && a.closest(".card").dataset.os === os) {
